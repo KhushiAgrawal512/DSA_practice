@@ -1,0 +1,24 @@
+class Solution:
+    def decodeString(self, s: str) -> str:
+        stack = []
+        num = 0
+        find = ""
+
+        for ch in s:
+
+            if ch.isdigit():
+                num = num * 10 + int(ch)
+
+            elif ch == '[':
+                stack.append((find, num))
+                find = ""
+                num = 0
+
+            elif ch == ']':
+                prev, count = stack.pop()
+                find = prev + find * count
+
+            else:
+                find += ch
+
+        return find
