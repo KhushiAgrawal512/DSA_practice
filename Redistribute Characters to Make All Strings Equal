@@ -1,0 +1,11 @@
+class Solution:
+    def makeEqual(self, words: list[str]) -> bool:
+        n = len(words) 
+        sent = "".join(words)
+        freq = {}
+        for s in sent:
+            freq[s] = freq.get(s,0)+1
+        for f in freq:
+            if freq[f]%n != 0:
+                return False
+        return True
