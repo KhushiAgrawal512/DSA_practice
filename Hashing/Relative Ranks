@@ -1,0 +1,17 @@
+class Solution:
+    def findRelativeRanks(self, score: list[int]) -> list[str]:
+        freq = {}
+        for i in range(len(score)):
+            freq[score[i]] = i
+        freq_sort = sorted(freq,reverse = True)
+        ans = [""]*len(score)
+        for i,f in enumerate(freq_sort):
+            if i == 0:
+                ans[freq[f]] = "Gold Medal"
+            elif i == 1:
+                ans[freq[f]] = "Silver Medal"
+            elif i == 2:
+                ans[freq[f]] = "Bronze Medal"
+            else:
+                ans[freq[f]] = str(i+1)
+        return ans
