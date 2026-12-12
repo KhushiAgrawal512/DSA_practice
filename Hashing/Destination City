@@ -1,0 +1,8 @@
+class Solution:
+    def destCity(self, paths: list[list[str]]) -> str:
+        pathFreq = {}
+        for i in range(len(paths)):
+            pathFreq[paths[i][0]] = paths[i][1]
+        for f in pathFreq:
+            if pathFreq[f] not in pathFreq:
+                return pathFreq[f]
