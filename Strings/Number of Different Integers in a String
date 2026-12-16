@@ -1,0 +1,20 @@
+class Solution:
+    def numDifferentIntegers(self, word: str) -> int:
+        count = 0
+        Dstr = ""
+        seen = set()
+        for ch in word + 'a':
+            if ch.isdigit():
+                Dstr += ch
+            else:
+                if Dstr != "":
+                    Dstr = Dstr.lstrip('0')
+                    if Dstr not in seen:
+                        seen.add(Dstr)
+                        count += 1
+                    Dstr = ""
+        return count
+
+
+
+        
