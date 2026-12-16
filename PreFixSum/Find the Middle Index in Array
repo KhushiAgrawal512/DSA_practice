@@ -1,0 +1,14 @@
+
+class Solution:
+    def findMiddleIndex(self, nums: list[int]) -> int:
+        Rprefix = sum(nums)
+        Lprefix = 0
+
+        for i in range(len(nums)):
+            if Lprefix == Rprefix - Lprefix - nums[i]:
+                return i
+            Lprefix += nums[i]
+
+        return -1
+
+        
